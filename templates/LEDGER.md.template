@@ -1,0 +1,54 @@
+# Project Ledger: [Project Name]
+
+## Current Status
+- **Project**: [Project Name] — [one-line description]
+- **Last Completed Increment**: [X.Y] ([name]) — [brief summary]
+- **Next Increment**: [X.Y] ([name])
+- **Remaining Increments** (in order):
+  1. X.Y — [Name]
+  2. X.Y — [Name]
+  3. X.Y — [Name]
+- **State**: [Current project state summary]
+- **Timeline**: [Target timeline]
+
+## Quick Reference
+
+### How to Run
+```bash
+pnpm i                    # Install dependencies
+pnpm verify               # Lint + typecheck + test
+pnpm --filter api dev     # Run API
+pnpm --filter web dev     # Run Web
+```
+
+### Key Documents
+- Product spec: `/spec/product.md`
+- Build plan: `/spec/plan.md`
+- Context specs: `/spec/contexts/*/SPEC.md`
+- Change log: `/ai/CHANGELOG.md`
+
+## Bounded Contexts
+| Context | Status | Description |
+|---------|--------|-------------|
+<!-- | Identity | Auth integrated | User auth, profiles, sessions | -->
+<!-- | League | API complete | Leagues, seasons, members | -->
+
+## Architecture Decisions
+<!-- Numbered list of key decisions -->
+<!-- 1. **Auth**: Better Auth (email/password + Google OAuth) -->
+<!-- 2. **Database**: PostgreSQL with Prisma ORM -->
+<!-- 3. **Deployment**: Vercel (web) + Render (API) -->
+
+## Tech Stack
+- **Frontend**: [framework]
+- **Backend**: [framework]
+- **Database**: [database]
+- **Auth**: [auth solution]
+
+## Timeline
+| Days | Phase | Goal |
+|------|-------|------|
+<!-- | 1-2 | Foundation | Auth working | -->
+<!-- | 3-4 | Core | Main feature complete | -->
+<!-- | 5-6 | Polish | Testing + fixes | -->
+<!-- | 7 | Launch | Deploy to production | -->

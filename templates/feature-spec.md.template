@@ -1,0 +1,49 @@
+# Feature: [Increment X.Y] — [Feature Name]
+
+## Overview
+<!-- 2-3 sentences: what this feature adds and why -->
+
+## Spec Changes
+<!-- List every context spec that will be modified by this feature -->
+This feature modifies the following specs:
+- `spec/contexts/[context]/SPEC.md` — [what changes]
+- `spec/contexts/[context]/api-contract.md` — [new endpoints or changes]
+- `spec/contexts/[context]/domain-model.md` — [new entities or fields]
+<!-- - `spec/cross-cutting/[topic].md` — [if applicable] -->
+
+## New Behavior
+
+### [Behavior 1]
+<!-- Describe the new behavior as testable facts -->
+<!-- - "When X happens, the system does Y" -->
+<!-- - "If condition A, then result B" -->
+
+### [Behavior 2]
+<!-- Repeat for each distinct behavior -->
+
+## Acceptance Criteria
+<!-- From plan.md — copy the acceptance criteria here -->
+- [ ] [Criterion 1]
+- [ ] [Criterion 2]
+- [ ] Context specs updated to reflect new behavior
+- [ ] `pnpm verify` passes
+
+## Edge Cases
+<!-- What could go wrong? How should the system handle it? -->
+- [Edge case 1]: [expected behavior]
+- [Edge case 2]: [expected behavior]
+
+## Open Questions
+<!-- Anything that needs clarification before or during implementation -->
+<!-- Remove this section when all questions are resolved -->
+
+---
+
+<!--
+LIFECYCLE OF THIS FILE:
+1. Created when starting the feature (on feature branch)
+2. Updated during development as decisions are made
+3. Behaviors are migrated INTO context SPEC.md files as code is written
+4. DELETED when the feature is merged to main
+   (its content now lives in the context specs)
+-->

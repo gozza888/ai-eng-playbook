@@ -1,0 +1,78 @@
+# [Context Name] Context — API Contract
+
+## Base Path
+`/[context-name]`
+
+## Authentication
+<!-- Describe auth requirements -->
+<!-- - All endpoints require session authentication unless marked @Public -->
+<!-- - Use `@Session()` decorator to access user session -->
+
+## Endpoints
+
+### [METHOD] /[path]
+<!-- Description of what this endpoint does. -->
+
+**Auth**: [Required / Public]
+<!-- **Access Control**: [who can call this — e.g., "Commissioner only"] -->
+
+**Request**:
+```json
+{
+  "field1": "string (required)",
+  "field2": 8
+}
+```
+
+**Response 200**:
+```json
+{
+  "id": "lea_abc123",
+  "field1": "value",
+  "createdAt": "2026-01-15T10:30:00.000Z"
+}
+```
+
+**Errors**:
+| Status | When |
+|--------|------|
+<!-- | 400 | Validation fails (missing required fields, invalid values) | -->
+<!-- | 401 | No session / not authenticated | -->
+<!-- | 403 | User lacks permission (not commissioner, not member) | -->
+<!-- | 404 | Entity not found | -->
+<!-- | 409 | Conflict (duplicate name, already a member) | -->
+<!-- | 422 | Business rule violation (at capacity, invalid state transition) | -->
+
+---
+
+### [METHOD] /[path]
+<!-- Repeat for each endpoint -->
+
+---
+
+## Query Parameters
+
+### Pagination
+<!-- If applicable -->
+<!-- | Param | Type | Default | Description | -->
+<!-- |-------|------|---------|-------------| -->
+<!-- | `page` | number | 1 | Page number (1-indexed) | -->
+<!-- | `pageSize` | number | 20 | Items per page (max 100) | -->
+
+### Filtering
+<!-- If applicable -->
+<!-- | Param | Type | Description | -->
+<!-- |-------|------|-------------| -->
+<!-- | `status` | string | Filter by status | -->
+<!-- | `since` | ISO date | Return items modified after this timestamp | -->
+
+## WebSocket Events
+<!-- If applicable -->
+
+### Client → Server
+<!-- | Event | Payload | Description | -->
+<!-- |-------|---------|-------------| -->
+
+### Server → Client
+<!-- | Event | Payload | Description | -->
+<!-- |-------|---------|-------------| -->

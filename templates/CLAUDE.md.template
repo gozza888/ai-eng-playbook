@@ -1,0 +1,71 @@
+# [Project Name] — Claude Context
+
+## Project
+<!-- 1-2 sentences: what this project is -->
+
+## Architecture
+- **DDD with bounded contexts** in `libs/contexts/<name>/`
+- Each context has: `domain/` → `application/` → `infrastructure/` → `public/`
+- Domain layer must be **pure** — no framework imports, no Prisma, no env access
+- Cross-context imports go through `public/index.ts` only
+- Follows [eng-playbook](https://github.com/YOUR_ORG/eng-playbook) standards
+
+## Key Files
+- `spec/plan.md` — full build plan with increments and acceptance criteria
+- `ai/LEDGER.md` — project dashboard: current status, remaining increments, architecture decisions
+- `ai/CHANGELOG.md` — summary history of all completed increments
+- `.env.example` — all required environment variables
+
+## CRITICAL: Determining the Next Increment
+**NEVER guess the next increment from phase numbers alone.**
+Always check the **"Remaining Increments"** list in `ai/LEDGER.md` — it is the single source of truth for what comes next.
+
+## Tech Stack
+<!-- List your stack -->
+- **Monorepo**: pnpm workspaces
+- **API**: NestJS + Express
+- **Web**: Next.js + App Router
+- **DB**: PostgreSQL + Prisma
+- **Auth**: <!-- your auth solution -->
+
+## Critical Gotchas
+<!-- Document project-specific gotchas here -->
+<!-- Example: -->
+<!-- - **Prisma v7**: Each bounded context has its own prisma.config.ts -->
+<!-- - **Body parsing**: bodyParser: false in NestFactory for auth routes -->
+
+## Commands
+- `pnpm dev` — Start everything
+- `pnpm verify` — Lint + typecheck + generate + unit tests
+- `pnpm verify:full` — Above + integration tests
+- `pnpm db:reset` — Nuke and recreate database
+
+## Workflow
+
+### CRITICAL: Always Use Feature Branches
+**NEVER work directly on `main`.** At the start of EVERY development session:
+1. **Check current branch**: `git branch --show-current`
+2. **If on `main`**: Create a feature branch IMMEDIATELY
+3. **Branch naming**: `feat/increment-X.Y-short-description`
+
+### Per-Increment Process
+1. Check `ai/LEDGER.md` → "Remaining Increments" for what to work on
+2. Read increment scope from `spec/plan.md`
+3. Create feature branch
+4. Implement work + write tests
+5. **Update context specs alongside code changes** (SPEC.md, domain-model.md, api-contract.md)
+6. Run `pnpm verify` before committing
+7. Update `ai/LEDGER.md` + `ai/CHANGELOG.md`
+8. Check `spec/SPEC_DRIFT.md` for deviations
+9. Commit, push, create PR
+
+### Spec Maintenance
+- When adding/changing domain rules → update the context's `SPEC.md` in the same commit
+- When adding/changing endpoints → update `api-contract.md` in the same commit
+- When adding/changing entities → update `domain-model.md` in the same commit
+
+## Code Style
+- ESM imports (not CommonJS except where required)
+- 2-space indentation
+- No `any` types — use proper types or `unknown`
+- See eng-playbook `standards/` for full conventions

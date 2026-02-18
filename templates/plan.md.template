@@ -1,0 +1,58 @@
+# Build Plan: [Project Name] ([Timeline])
+
+## Overview
+
+<!-- 3-5 sentences: what the project is, the timeline, and the approach -->
+
+---
+
+## Phase 1: [Phase Name]
+
+### Increment 1.1 — [Short Description]
+**Owner**: [Backend / Frontend / Full-stack]
+
+**Tasks**:
+- [ ] [Task 1]
+- [ ] [Task 2]
+- [ ] [Task 3]
+
+**Acceptance Criteria**:
+- [Testable statement 1]
+- [Testable statement 2]
+- Context specs updated to reflect new behavior
+- `pnpm verify` passes
+
+### Increment 1.2 — [Short Description]
+**Owner**: [Backend / Frontend / Full-stack]
+
+**Tasks**:
+- [ ] [Task 1]
+- [ ] [Task 2]
+
+**Acceptance Criteria**:
+- [Testable statement 1]
+- [Testable statement 2]
+- Context specs updated to reflect new behavior
+- `pnpm verify` passes
+
+---
+
+## Phase 2: [Phase Name]
+
+### Increment 2.1 — [Short Description]
+<!-- Repeat the pattern -->
+
+---
+
+<!--
+GUIDELINES FOR WRITING INCREMENTS:
+
+1. Each increment should be completable in 1-2 sessions
+2. Acceptance criteria must be testable — no vague "works correctly"
+3. Include "context specs updated" in every increment's criteria
+4. Include "pnpm verify passes" in every increment's criteria
+5. Order increments so each builds on a stable foundation
+6. Front-load risk — hardest/riskiest work comes first
+7. Each increment should produce something testable end-to-end
+8. Tasks are checkboxes so progress is visible at a glance
+-->

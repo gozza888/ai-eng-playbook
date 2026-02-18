@@ -1,0 +1,70 @@
+# [Context Name] Context — Specification
+
+## Purpose
+<!-- 1-2 sentences: What does this context own? What domain problem does it solve? -->
+
+## Domain Rules
+
+### [Entity Name]
+<!-- List every invariant as a testable fact -->
+<!-- Examples: -->
+<!-- - A league has exactly one commissioner (the creator) -->
+<!-- - Max capacity: 2-16 members (configurable at creation, immutable after) -->
+<!-- - League names must be unique per commissioner -->
+
+### [Another Entity]
+<!-- Repeat for each entity -->
+
+## Lifecycles
+
+### [Entity] Status
+<!-- Document the state machine -->
+<!--
+PENDING → ACTIVE → COMPLETED
+           ↘ REJECTED
+
+Transitions:
+- PENDING → ACTIVE: Triggered by commissioner approval
+- PENDING → REJECTED: Triggered by commissioner rejection
+- ACTIVE → COMPLETED: Triggered when season ends
+
+Side effects:
+- PENDING → ACTIVE: Notification sent to member
+- ACTIVE → COMPLETED: Final standings calculated
+-->
+
+## Cross-Context Dependencies
+
+### Events Produced
+<!-- Events this context emits for other contexts to consume -->
+| Event | Payload | When Fired |
+|-------|---------|------------|
+<!-- | `draft.completed` | `{ seasonId, picks: [...] }` | When all picks made | -->
+
+### Events Consumed
+<!-- Events this context listens for from other contexts -->
+| Event | Source Context | What Happens |
+|-------|---------------|--------------|
+<!-- | `game.completed` | Tournament | Invalidates standings cache | -->
+
+### Queries to Other Contexts
+<!-- Synchronous calls this context makes to other contexts via ports -->
+| What | Source Context | Why |
+|------|---------------|-----|
+<!-- | Roster entries | League | Calculate points per member | -->
+
+## Edge Cases
+<!-- What happens when: -->
+<!-- - Entity doesn't exist? → NotFoundError -->
+<!-- - User doesn't have permission? → ForbiddenError -->
+<!-- - Concurrent modification? → [describe behavior] -->
+<!-- - External service is down? → [describe fallback] -->
+<!-- - Data is at capacity? → [describe behavior] -->
+
+## Boundaries
+<!-- What this context explicitly does NOT handle -->
+<!-- This prevents scope creep and clarifies ownership -->
+<!-- Examples: -->
+<!-- - Does NOT manage user authentication (owned by Identity context) -->
+<!-- - Does NOT store historical scores (computed on-the-fly from game results) -->
+<!-- - Does NOT send emails directly (uses Notification context port) -->

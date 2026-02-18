@@ -1,0 +1,68 @@
+# [Context Name] Context — Domain Model
+
+## Entities
+
+### [Entity Name]
+| Field | Type | Rules |
+|-------|------|-------|
+<!-- | id | string (CUID) | Generated on creation, prefixed: `lea_` | -->
+<!-- | name | string | Required, 3-50 chars | -->
+<!-- | status | Status | See lifecycle in SPEC.md | -->
+<!-- | createdAt | DateTime | Set on creation, immutable | -->
+
+**Factory: `create()`**
+<!-- Parameters and what it does (generates ID, validates, sets defaults) -->
+
+**Factory: `rehydrate()`**
+<!-- Parameters — accepts all fields including status, no validation -->
+
+**Behavior Methods:**
+<!-- List any methods on the entity -->
+<!-- - `transitionTo(status)` — validates state machine, throws on invalid transition -->
+<!-- - `addMember(member)` — checks capacity, throws if full -->
+
+### [Another Entity]
+<!-- Repeat for each entity -->
+
+## Value Objects
+
+### [Value Object Name]
+| Field | Type | Validation |
+|-------|------|------------|
+<!-- | value | string | Must match email format, normalized to lowercase | -->
+
+**Factory: `create(value)`**
+<!-- What validation it performs, what errors it throws -->
+
+## Repository Interfaces
+
+### [Entity]Repository
+```typescript
+interface [Entity]Repository {
+  findById(id: string): Promise<[Entity] | null>;
+  save(entity: [Entity]): Promise<void>;
+  delete(id: string): Promise<void>;
+  // Add context-specific query methods:
+  // findByCommissioner(userId: string): Promise<[Entity][]>;
+}
+```
+
+## Domain Ports
+<!-- Interfaces that infrastructure must implement -->
+
+### [Port Name]
+```typescript
+interface [PortName] {
+  // methodName(params): Promise<ReturnType>;
+}
+```
+<!-- Describe what this port does and why it's needed -->
+
+## Domain Services
+<!-- Stateless services that contain logic not belonging to a single entity -->
+
+### [Service Name]
+<!-- - Purpose: [what it does] -->
+<!-- - Methods: [list methods with parameters and return types] -->
+<!-- - Rules: [business rules it enforces] -->
+<!-- - If no domain services: "None — all logic lives in entities and the facade." -->
